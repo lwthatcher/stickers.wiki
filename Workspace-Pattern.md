@@ -15,11 +15,17 @@ Here are some of the main concepts that differentiate this pattern from the old 
 
 ### Terminology
 
-#### Project
-A top-level directory usually used to group similar workspaces.
-A _Project_ does not have to be workspace.
-These are not required in this pattern, but may be used for convenience.
+**project** - A directory with _no workspace definition file_ used to group similar workspaces.
+These are usually top-level directories, but are not explicitly required.
 
-#### Workspace
+**workspace** - A folder containing a _definition file_ representing a unique set of data, labels, 
+and/or video used for annotation and event-recognition.
+Workspaces are the core component of this model, 
+where each workspace should contain sufficient information for accessing the relevant files (data, video, etc..)
+associated with its intended grouping.
 
-#### Sub-Workspace
+**sub-workspace** - A workspace nested as a sub-directory within another workspace.
+
+**workspace definition file** - The `<name>.workspace.json` file that contains the defining information of a workspace, where `<name>` is the name of the workspace.
+
+**data** - In this context "data" specifically refers to the raw signal sensor streams taken from a data-logger.
