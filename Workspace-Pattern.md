@@ -39,13 +39,43 @@ All definition files are stored in JSON format, always ending with the extension
 The name of the definition file must match the name of the containing directory.
 
 Each definition file **_must_** have the following attributes:
-- [**workspace**](https://github.com/lwthatcher/stickers/wiki/Workspace-Pattern/#workspace) -- (list of strings)
--
+> - **workspace** -> [workspace-path](https://github.com/lwthatcher/stickers/wiki/Workspace-Pattern/#workspace-path),
+> - **labels** -> [labels-info](https://github.com/lwthatcher/stickers/wiki/Workspace-Pattern/#labels-info),
+> - **video** -> [video-info](https://github.com/lwthatcher/stickers/wiki/Workspace-Pattern/#video-info),
+> - **data** -> [data-info](https://github.com/lwthatcher/stickers/wiki/Workspace-Pattern/#data-info)
 
-#### `workspace`
+#### workspace-path
+A _list of strings_ specifying the path of folders from the root directory to the workspace directory.
 
-#### `labels`
+ex:
+``` json
+"workspace": ["pills", "pills-blue"]
+```
 
-#### `video`
+#### labels-info
+A map of strings to objects representing information about the labeling scheme and saved labels files.
+The labels-key is the name that can be referenced by other info objects in the workspace.
+> - labels-key  ->  [labels-info-object](https://github.com/lwthatcher/stickers/wiki/Workspace-Pattern/#labels-info-object)
 
-#### `data`
+ex:
+``` json
+"labels": {
+	 "gold": {"path": "pills/pills-blue/gold.labels.json", "event-map": {"1": "pill", "2": "move"}},
+	 "9090": {"path": "pills/pills-blue/9090.labels.json", "event-map": {"1": "pill", "2": "move"}}
+}
+```
+
+##### labels-info-object
+> - event-map  ->  {key -> event-name},
+> - [path]  ->  path-to-file
+> - [video]  ->  video-key
+> - [null-label]  ->  string
+
+**Notes**:
+The _video_ attribute is used when the specified labels file in the _path_ attribute has been saved relative to video time, so that the parser know to make the appropriate conversion.
+The optional _null-label_ value over-writes the default null-label value, which is "0".
+The _event-map_ keys are integers, but must be stored as strings when in JSON format.
+
+#### video-info
+
+#### data-info
