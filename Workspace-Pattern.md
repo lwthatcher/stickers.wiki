@@ -75,9 +75,16 @@ The _event-map_ keys are integers, but must be stored as strings when in JSON fo
 #### video-info
 > - video-key  ->  video-info-object
 
+##### video-info-object
+> - path  ->  path-to-video
+> - [flashes]  ->  (number || null)[]
+
 ex:
 ``` json
-"video": {"pills-blue": {"path": "pills/pills-blue/BlueDataVideo-sm.mp4", "flash": 4.288888}}
+"video": {
+    "pills-blue": {"path": "pills/pills-blue/BlueDataVideo-sm.mp4", "flashes": [4.288888]},
+    "second-flash": {"path": "pills/pills-blue/BlueDataVideo-sm.mp4", "flashes":[null, 673.758888]} 
+    }
 ```
 
 #### data-info
