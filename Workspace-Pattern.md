@@ -85,8 +85,12 @@ ex:
 
 ##### video-info-object
 > - path  ->  path-to-video
-> - [flashes]  ->  (number || null)[]
+> - [flashes]  ->  (number | null)[]
 
+
+**Notes**:
+The _flashes_ attribute is used to synchronize with the corresponding flash in a list of data flashes.
+The value `null` is used when the time of a particular flash is unknown.
 
 #### data-info
 > - data-key  ->  [data-info-object](https://github.com/lwthatcher/stickers/wiki/Workspace-Pattern/#data-info-object)
