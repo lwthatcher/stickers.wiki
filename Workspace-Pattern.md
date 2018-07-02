@@ -73,11 +73,7 @@ The optional _null-label_ value over-writes the default null-label value, which 
 The _event-map_ keys are integers, but must be stored as strings when in JSON format.
 
 #### video-info
-> - video-key  ->  video-info-object
-
-##### video-info-object
-> - path  ->  path-to-video
-> - [flashes]  ->  (number || null)[]
+> - video-key  ->  [video-info-object](https://github.com/lwthatcher/stickers/wiki/Workspace-Pattern/#video-info-object)
 
 ex:
 ``` json
@@ -87,8 +83,13 @@ ex:
     }
 ```
 
+##### video-info-object
+> - path  ->  path-to-video
+> - [flashes]  ->  (number || null)[]
+
+
 #### data-info
-> - data-key  ->  data-info-object
+> - data-key  ->  [data-info-object](https://github.com/lwthatcher/stickers/wiki/Workspace-Pattern/#data-info-object)
 
 ex:
 ``` json
@@ -99,3 +100,13 @@ ex:
 	"gold": {"path": "pills/pills-blue/labeled.npy","format": "tensor", "labelled": "gold", "Hz": 100, "channels": "AGCLB", "flashes": [0, 669470], "crop": [15, 610]}
 }
 ```
+
+##### data-info-object
+> - path      -> path-to-data-file
+> - format    -> (bdl | csv | tensor)
+> - labelled  -> (false | labels-key)
+> - Hz        -> number
+> - channels  -> string
+> - [flashes] -> number[]
+> - [crop]    -> [start,end]
+> - [visible] -> boolean
