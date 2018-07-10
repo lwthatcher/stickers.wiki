@@ -48,7 +48,7 @@ Each definition file **_must_** have the following attributes:
 The _workspace_ attribute is a list of strings representing the path of folders from the root directory to the workspace directory.
 
 #### labels-info
-> - labels-key  ->  [labels-info-object](https://github.com/lwthatcher/stickers/wiki/Workspace-Pattern/#labels-info-object)
+> - labels-key  ->  [labels-datum](https://github.com/lwthatcher/stickers/wiki/Workspace-Pattern/#labels-datum)
 
 ex:
 ``` json
@@ -61,7 +61,7 @@ ex:
 **Notes:** The _labels-key_, _video-key_, and _data-key_ attributes are all strings used to reference other
 info objects when needed. 
 
-##### labels-info-object
+##### labels-datum
 > - event-map  ->  {key -> event-name},
 > - [path]  ->  path-to-file
 > - [video]  ->  video-key
@@ -73,7 +73,7 @@ The optional _null-label_ value over-writes the default null-label value, which 
 The _event-map_ keys are integers, but must be stored as strings when in JSON format.
 
 #### video-info
-> - video-key  ->  [video-info-object](https://github.com/lwthatcher/stickers/wiki/Workspace-Pattern/#video-info-object)
+> - video-key  ->  [video-datum](https://github.com/lwthatcher/stickers/wiki/Workspace-Pattern/#video-datum)
 
 ex:
 ``` json
@@ -83,7 +83,7 @@ ex:
     }
 ```
 
-##### video-info-object
+##### video-datum
 > - path  ->  path-to-video
 > - [flashes]  ->  (number | null)[]
 
@@ -93,7 +93,7 @@ The _flashes_ attribute is used to synchronize with the corresponding flash in a
 The value `null` is used when the time of a particular flash is unknown.
 
 #### data-info
-> - data-key  ->  [data-info-object](https://github.com/lwthatcher/stickers/wiki/Workspace-Pattern/#data-info-object)
+> - data-key  ->  [data-datum](https://github.com/lwthatcher/stickers/wiki/Workspace-Pattern/#data-datum)
 
 ex:
 ``` json
@@ -105,7 +105,7 @@ ex:
 }
 ```
 
-##### data-info-object
+##### data-datum
 > - path      -> path-to-data-file
 > - format    -> (bdl | csv | tensor)
 > - labelled  -> (false | labels-key)
